@@ -1,0 +1,11 @@
+# Example user unit only; not installed or enabled.
+# A trusted secret source must create %t/bellhaven-sync.env, mode 0600.
+# The file must contain BELLHAVEN_CRM_TOKEN without storing it in this project.
+[Unit]
+Description=Bellhaven read-only daily refresh
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Projects/Bellhaven
+EnvironmentFile=%t/bellhaven-sync.env
+ExecStart=/usr/bin/python3 %h/Projects/Bellhaven/daily.py

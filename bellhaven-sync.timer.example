@@ -1,0 +1,12 @@
+# Example user timer only; not installed or enabled.
+# Pair with bellhaven-sync.service after reviewing its secret and paths.
+[Unit]
+Description=Daily Bellhaven review-queue refresh
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+Unit=bellhaven-sync.service
+
+[Install]
+WantedBy=timers.target

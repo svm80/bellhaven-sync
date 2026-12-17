@@ -1,0 +1,13 @@
+# Matching, results and limitations
+
+Ownership matters because contracting and outreach often go through a parent office. The scraper checks directory coverage and captures each location’s name, street, city, state, ZIP and care offerings. The CRM reader checks pagination totals and unique IDs. Matching uses state plus city or ZIP, then ranks street and name evidence. A score of 100 can reflect a shared street and ZIP alone. The queue also checks uniqueness, names, account state and financial history.
+
+The December 17 saved run covered 35 locations and 121 CRM accounts. The journal records four name and two parent updates with read-back. The subsequent local queue has zero pending field updates and 36 investigation flags, including overlapping issues. Twenty-five flags have recorded holds. Three sites lack a ranked candidate and three Bellhaven children lack a geographic match. Neither finding proves a missing account or closure.
+
+Reruns separate unchanged decisions from pending proposals using evidence fingerprints. An uncertain write blocks further attempts on that account even if a new proposal ID appears. The daily refresh never applies changes.
+
+A possible rebrand remains unresolved because a matching address and historical phone cannot establish operating continuity. The possible duplicate pair has no confirmed survivor. If confirmed, set duplicate_of_account on the losing record to the survivor ID and mark the losing record Inactive. Shared premises alone cannot justify that choice. No duplicate changes were made. For two potential ownership transfers, both revenue and outstanding AR were positive. The SOP preserves the historical parent, calls for creating a new current account under the correct parent after checking for an existing successor and links the old record through chow_current_account. If either financial measure is zero, direct reparenting may be eligible after verification.
+
+The current writer supports only reviewed name and parent changes. Create, ownership links, duplicates, status, billing and care updates remain outside its scope. The public OpenAPI document omits write bodies and leaves success JSON unconstrained. Next priorities are independent identity evidence, verified field and care conventions, concurrency protection and safe recovery after interrupted creates.
+
+Codex assisted with code, matching analysis, test fixtures and documentation. Checks included rebuilding rankings, comparing journal entries with decisions and saved fields, and testing stale approvals, rejection persistence and uncertain outcomes. The pipeline makes no model calls. AI suggestions and investigation notes carry no approval authority.
