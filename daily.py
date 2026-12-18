@@ -1,20 +1,26 @@
 """Daily read-only refresh; publishes a review queue, never CRM writes."""
-import contextlib
+
 import fcntl
 import getpass
+import json
 import os
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 
-import candidate_report
 import crm_snapshot
 import proposal_queue
 import scraper
 
 ROOT = Path(__file__).resolve().parent
-OUTPUTS = ("locations.json", "crm_snapshot.json", "candidates.json",
-           "candidate_report.txt", "proposals.json")
+OUTPUTS = ("locations.json", "crm_snapshot.json")
+
+
+def validate():
+    sites, snapshot = [json.loads(Path(n).read_text()) for n in OUTPUTS]
+    proposal_queue.build(sites, snapshot)
+
+
 def sync_dir(root):
     fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
     try:
@@ -34,10 +40,7 @@ def build(token, root=ROOT):
                 os.chdir(work)
                 scraper.main()
                 crm_snapshot.main(token)
-                with open("candidate_report.txt", "w", encoding="utf-8") as report:
-                    with contextlib.redirect_stdout(report):
-                        candidate_report.main()
-                proposal_queue.main(history_root=root)
+                validate()
                 for name in OUTPUTS:
                     if not Path(name).is_file():
                         raise RuntimeError("Missing staged output: " + name)
@@ -59,6 +62,7 @@ def build(token, root=ROOT):
         os.chdir(previous)
         os.umask(old_mask)
 
+
 def main():
     token = os.environ.pop("BELLHAVEN_CRM_TOKEN", None)
     if token is None:
@@ -71,6 +75,7 @@ def main():
         build(token)
     finally:
         token = None
+
 
 if __name__ == "__main__":
     main()

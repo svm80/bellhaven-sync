@@ -1,18 +1,23 @@
 import unittest
 from unittest.mock import patch
+
 import scraper
 
 BASE = scraper.BASE
 
+
 def page(number, total, names):
-    return (f"<p>Page {number} of 2 \u00b7 {total} communities listed</p>"
-            + "".join(f'<a href="/communities/{name}">x</a>' for name in names))
+    return f"<p>Page {number} of 2 \u00b7 {total} communities listed</p>" + "".join(
+        f'<a href="/communities/{name}">x</a>' for name in names
+    )
+
 
 class DirectoryTests(unittest.TestCase):
     def setUp(self):
         self.pages = {
             BASE + "/": '<a href="/communities/home">home</a>',
-            BASE + "/communities": page(1, 2, ["a"]) + '<a href="/communities?page=2">next</a>',
+            BASE + "/communities": page(1, 2, ["a"])
+            + '<a href="/communities?page=2">next</a>',
             BASE + "/communities?page=2": page(2, 2, ["b"]),
         }
 
